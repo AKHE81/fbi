@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ · ДЕЛО №007</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin-login {
+      max-width: 400px;
+      margin: 80px auto;
+    }
+    .admin-panel {
+      max-width: 800px;
+      margin: 0 auto;
+      display: none;
+    }
+    .admin-panel.visible { display: block; }
+
+    .players-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .players-table th {
+      text-align: left;
+      padding: 10px 14px;
+      font-family: var(--font-title);
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .players-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(58,26,26,0.3);
+      color: var(--text);
+      vertical-align: middle;
+    }
+    .players-table tr:last-child td { border-bottom: none; }
+    .players-table tr:hover td {
+      background: rgba(139,0,0,0.06);
+    }
+
+    .id-cell {
+      font-family: var(--font-title);
+      font-size: 20px;
+      color: var(--red3);
+      letter-spacing: 4px;
+      font-weight: 700;
+    }
+
+    .prof-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--muted);
+      font-family: var(--font-title);
+      white-space: nowrap;
+    }
+
+    .date-cell {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .btn-delete-player {
+      background: none;
+      border: 1px solid var(--danger);
+      color: #e55;
+      padding: 4px 10px;
+      font-size: 10px;
+      font-family: var(--font-title);
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-delete-player:hover {
+      background: var(--danger);
+      color: var(--white);
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .stat-box {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-title);
+      font-size: 32px;
+      color: var(--red3);
+      display: block;
+      letter-spacing: 2px;
+    }
+    .stat-lbl {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .logout-btn {
+      margin-left: auto;
+    }
+
+    .search-input {
+      max-width: 260px;
+    }
+
+    .confirm-banner {
+      background: rgba(139,0,0,0.12);
+      border: 1px solid var(--red);
+      padding: 12px 16px;
+      font-size: 12px;
+      color: var(--red3);
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="classified-tape">
+    <span class="tape-inner">
+      ⬛ ТОЛЬКО ДЛЯ АДМИНИСТРАТОРА · ДЕЛО №007 · RESTRICTED ACCESS ⬛ &nbsp;&nbsp;&nbsp;
+      ⬛ ТОЛЬКО ДЛЯ АДМИНИСТРАТОРА · ДЕЛО №007 · RESTRICTED ACCESS ⬛
+    </span>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="header-logo">
+        <div class="logo-seal">FBI</div>
+        <div class="logo-text">
+          <span class="logo-fbi">F.B.I.</span>
+          <span class="logo-case">ДЕЛО №007</span>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html" class="nav-link">← НАЗАД</a>
+        <span class="nav-link active" style="cursor:default;">АДМИН</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- === ФОРМА ВХОДА === -->
+    <div class="admin-login" id="login-block">
+      <h1 class="page-title">ДОСТУП ОГРАНИЧЕН</h1>
+      <p class="page-sub">ТОЛЬКО ДЛЯ АДМИНИСТРАТОРА</p>
+
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label" for="admin-pass">ПАРОЛЬ АДМИНИСТРАТОРА</label>
+          <input
+            type="password"
+            id="admin-pass"
+            class="form-input"
+            placeholder="••••••••"
+            autocomplete="current-password"
+          >
+          <div class="form-error" id="login-error"></div>
+        </div>
+        <button class="btn btn-primary" id="btn-login">ВОЙТИ</button>
+        <p class="text-muted mt-16" style="font-size:10px; letter-spacing:1px;">
+          Пароль по умолчанию: <code style="color:var(--red3);">admin007</code><br>
+          Измените его в файле <code>js/app.js</code> (константа <code>ADMIN_PASSWORD</code>).
+        </p>
+      </div>
+    </div>
+
+    <!-- === ПАНЕЛЬ АДМИНИСТРАТОРА === -->
+    <div class="admin-panel" id="admin-block">
+
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:8px;">
+        <div>
+          <h1 class="page-title">ПАНЕЛЬ АДМИНИСТРАТОРА</h1>
+          <p class="page-sub">УПРАВЛЕНИЕ РЕГИСТРАЦИЯМИ · ДЕЛО №007</p>
+        </div>
+        <button class="btn btn-outline logout-btn" id="btn-logout">ВЫЙТИ</button>
+      </div>
+
+      <!-- Статистика -->
+      <div class="stat-row" id="stats-row"></div>
+
+      <div id="confirm-banner" class="confirm-banner"></div>
+
+      <!-- Инструменты -->
+      <div class="admin-actions">
+        <input
+          type="text"
+          class="form-input search-input"
+          id="search-input"
+          placeholder="Поиск по имени или ID..."
+          autocomplete="off"
+        >
+        <button class="btn btn-danger" id="btn-clear-all">⚠ СБРОСИТЬ ВСЕ РЕГИСТРАЦИИ</button>
+        <button class="btn btn-outline" id="btn-export">ЭКСПОРТ JSON</button>
+      </div>
+
+      <!-- Таблица игроков -->
+      <div class="card" style="padding:0; overflow:hidden;">
+        <div id="players-container"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-text">© FEDERAL BUREAU OF INVESTIGATION · ДЕЛО №007</span>
+      <span class="footer-classified">ADMIN ACCESS</span>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // =============================================
+    // ADMIN PANEL — только регистрации
+    // =============================================
+
+    const SESSION_KEY = 'case007_admin_session';
+
+    const loginBlock  = document.getElementById('login-block');
+    const adminBlock  = document.getElementById('admin-block');
+    const loginError  = document.getElementById('login-error');
+    const banner      = document.getElementById('confirm-banner');
+
+    // --- Авторизация ---
+    document.getElementById('btn-login').addEventListener('click', tryLogin);
+    document.getElementById('admin-pass').addEventListener('keydown', e => {
+      if (e.key === 'Enter') tryLogin();
+    });
+
+    function tryLogin() {
+      const pass = document.getElementById('admin-pass').value;
+      if (pass === ADMIN_PASSWORD) {
+        sessionStorage.setItem(SESSION_KEY, '1');
+        loginBlock.style.display = 'none';
+        adminBlock.classList.add('visible');
+        renderPanel();
+      } else {
+        loginError.textContent = 'Неверный пароль';
+        loginError.style.display = 'block';
+        document.getElementById('admin-pass').value = '';
+      }
+    }
+
+    document.getElementById('btn-logout').addEventListener('click', () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      adminBlock.classList.remove('visible');
+      loginBlock.style.display = '';
+    });
+
+    // Если уже авторизован в этой сессии
+    if (sessionStorage.getItem(SESSION_KEY) === '1') {
+      loginBlock.style.display = 'none';
+      adminBlock.classList.add('visible');
+      renderPanel();
+    }
+
+    // --- Рендер панели ---
+    function renderPanel() {
+      renderStats();
+      renderPlayers(getSearchQuery());
+    }
+
+    function getSearchQuery() {
+      return (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+    }
+
+    function renderStats() {
+      const all = getAllPlayers();
+      const byProf = {};
+      all.forEach(p => {
+        byProf[p.profession] = (byProf[p.profession] || 0) + 1;
+      });
+
+      document.getElementById('stats-row').innerHTML = `
+        <div class="stat-box">
+          <span class="stat-num">${all.length}</span>
+          <span class="stat-lbl">ИГРОКОВ</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">${byProf['detective'] || 0}</span>
+          <span class="stat-lbl">ДЕТЕКТИВОВ</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">${byProf['medical'] || 0}</span>
+          <span class="stat-lbl">СУДМЕДЭКСПЕРТОВ</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">${byProf['it'] || 0}</span>
+          <span class="stat-lbl">IT-СПЕЦИАЛИСТОВ</span>
+        </div>
+      `;
+    }
+
+    function renderPlayers(query = '') {
+      let players = getAllPlayers();
+      if (query) {
+        players = players.filter(p =>
+          p.name.toLowerCase().includes(query) ||
+          String(p.gameId).includes(query)
+        );
+      }
+
+      const container = document.getElementById('players-container');
+
+      if (players.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            ${query ? 'Ничего не найдено.' : 'Зарегистрированных игроков нет.'}
+          </div>
+        `;
+        return;
+      }
+
+      const profLabel = { detective: 'ДЕТЕКТИВ', medical: 'СУДМЕДЭКСПЕРТ', it: 'IT-СПЕЦИАЛИСТ' };
+
+      const rows = players.map(p => {
+        const date = p.registeredAt
+          ? new Date(p.registeredAt).toLocaleString('ru-RU', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' })
+          : '—';
+        return `
+          <tr data-id="${p.gameId}">
+            <td class="id-cell">${p.gameId}</td>
+            <td>${escapeH(p.name)}</td>
+            <td><span class="prof-badge">${profLabel[p.profession] || p.profession}</span></td>
+            <td class="date-cell">${date}</td>
+            <td>
+              <button class="btn-delete-player" onclick="deletePlayer(${p.gameId})">УДАЛИТЬ</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <table class="players-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>ИМЯ</th>
+              <th>ПРОФЕССИЯ</th>
+              <th>ДАТА РЕГИСТРАЦИИ</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function getAllPlayers() {
+      return Storage.loadAll();
+    }
+
+    // --- Удалить игрока ---
+    function deletePlayer(gameId) {
+      if (!confirm(`Удалить игрока с ID ${gameId}?`)) return;
+
+      let players = getAllPlayers().filter(p => p.gameId !== gameId);
+      localStorage.setItem('case007_all_players', JSON.stringify(players));
+
+      const current = Storage.load();
+      if (current && current.gameId === gameId) Storage.clear();
+
+      showBanner(`Игрок ${gameId} удалён.`);
+      renderPanel();
+    }
+
+    // --- Сбросить все регистрации ---
+    document.getElementById('btn-clear-all').addEventListener('click', () => {
+      if (!confirm('УДАЛИТЬ ВСЕ РЕГИСТРАЦИИ? Это необратимо.')) return;
+      localStorage.removeItem('case007_all_players');
+      localStorage.removeItem(USED_IDS_KEY);
+      Storage.clear();
+      showBanner('Все регистрации удалены.');
+      renderPanel();
+    });
+
+    // --- Экспорт JSON ---
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const players = getAllPlayers();
+      const json = JSON.stringify(players, null, 2);
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'case007_players.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // --- Поиск ---
+    document.getElementById('search-input').addEventListener('input', () => {
+      renderPlayers(getSearchQuery());
+    });
+
+    // --- Баннер подтверждения ---
+    function showBanner(msg) {
+      banner.textContent = msg;
+      banner.style.display = 'block';
+      setTimeout(() => { banner.style.display = 'none'; }, 3000);
+    }
+
+    function escapeH(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+  </script>
+</body>
+</html>

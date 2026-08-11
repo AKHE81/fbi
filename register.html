@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация агента · ДЕЛО №007</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="classified-tape">
+    <span class="tape-inner">
+      ⬛ СЕКРЕТНО · РЕГИСТРАЦИЯ АГЕНТА · ДЕЛО №007 · CLASSIFIED ⬛ &nbsp;&nbsp;&nbsp;
+      ⬛ СЕКРЕТНО · РЕГИСТРАЦИЯ АГЕНТА · ДЕЛО №007 · CLASSIFIED ⬛
+    </span>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="header-logo">
+        <div class="logo-seal">FBI</div>
+        <div class="logo-text">
+          <span class="logo-fbi">F.B.I.</span>
+          <span class="logo-case">ДЕЛО №007</span>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html"    class="nav-link">ГЛАВНАЯ</a>
+        <a href="register.html" class="nav-link active">РЕГИСТРАЦИЯ</a>
+        <a href="profile.html"  class="nav-link" id="nav-profile">МОЁ ДОСЬЕ</a>
+        <a href="map.html"      class="nav-link">КАРТА</a>
+        <a href="#" class="nav-link nav-telegram" data-telegram>В ИГРУ →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="register-container" id="register-wrapper">
+
+      <h1 class="page-title">РЕГИСТРАЦИЯ АГЕНТА</h1>
+      <p class="page-sub">FEDERAL BUREAU OF INVESTIGATION · ДЕЛО №007</p>
+
+      <!-- Индикатор шагов -->
+      <div class="steps-indicator">
+        <div class="step-dot current" id="dot-1">1</div>
+        <div class="step-line"></div>
+        <div class="step-dot" id="dot-2">2</div>
+        <div class="step-line"></div>
+        <div class="step-dot" id="dot-3">✓</div>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-bottom:28px;">
+        <span class="step-label">ИМЯ</span>
+        <span class="step-label">ПРОФЕССИЯ</span>
+        <span class="step-label">ГОТОВО</span>
+      </div>
+
+      <!-- ШАГ 1: Имя -->
+      <div class="register-step active" id="step-name">
+        <div class="card">
+          <div class="section-header">
+            <span class="section-label">ШАГ 1 — ИГРОВОЕ ИМЯ</span>
+            <div class="section-line"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="player-name">ВВЕДИТЕ ИГРОВОЕ ИМЯ АГЕНТА</label>
+            <input
+              type="text"
+              id="player-name"
+              class="form-input"
+              placeholder="Например: Алекс"
+              maxlength="24"
+              autocomplete="off"
+            >
+            <div class="form-error" id="name-error"></div>
+          </div>
+
+          <p class="text-muted mt-16">
+            Это имя будет отображаться в вашем удостоверении агента ФБР.
+          </p>
+
+          <div class="mt-24">
+            <button class="btn btn-primary" id="btn-next-name">ДАЛЕЕ →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ШАГ 2: Профессия -->
+      <div class="register-step" id="step-profession">
+        <div class="card">
+          <div class="section-header">
+            <span class="section-label">ШАГ 2 — ВЫБОР ПРОФЕССИИ</span>
+            <div class="section-line"></div>
+          </div>
+
+          <p class="text-muted mb-16">
+            Выберите роль в расследовании. Каждый агент незаменим.
+          </p>
+
+          <div class="professions-grid">
+
+            <div class="profession-card" data-profession="detective">
+              <span class="prof-icon">🔍</span>
+              <div class="prof-title">ГЛАВНЫЙ ДЕТЕКТИВ</div>
+              <div class="prof-desc">
+                Координирует расследование, допрашивает свидетелей, принимает ключевые решения
+              </div>
+            </div>
+
+            <div class="profession-card" data-profession="medical">
+              <span class="prof-icon">🧬</span>
+              <div class="prof-title">СУДМЕДЭКСПЕРТ</div>
+              <div class="prof-desc">
+                Исследует улики, изучает медицинские данные, определяет причины происходящего
+              </div>
+            </div>
+
+            <div class="profession-card" data-profession="it">
+              <span class="prof-icon">💻</span>
+              <div class="prof-title">IT-СПЕЦИАЛИСТ ФБР</div>
+              <div class="prof-desc">
+                Анализирует цифровые следы, взламывает системы, отслеживает коммуникации
+              </div>
+            </div>
+
+          </div>
+
+          <div class="form-error" id="profession-error"></div>
+
+          <p class="text-muted mb-16" style="font-size:11px; letter-spacing:1px; border-left:2px solid var(--red); padding-left:10px;">
+            ⚠ Выбор профессии постоянен. После регистрации изменить нельзя.
+          </p>
+
+          <button class="btn btn-primary" id="btn-complete" disabled>ЗАВЕРШИТЬ РЕГИСТРАЦИЮ</button>
+        </div>
+      </div>
+
+      <!-- ШАГ 3: Готово -->
+      <div class="register-step" id="step-complete">
+        <div class="section-header">
+          <span class="section-label">РЕГИСТРАЦИЯ ЗАВЕРШЕНА</span>
+          <div class="section-line"></div>
+        </div>
+
+        <div id="complete-card"></div>
+
+        <div class="btn-row">
+          <a href="#" class="btn btn-telegram btn-large" id="btn-to-telegram" target="_blank" rel="noopener">
+            ПЕРЕЙТИ В ИГРУ →
+          </a>
+          <a href="profile.html" class="btn btn-outline" id="btn-to-profile">
+            МОЁ ДОСЬЕ
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-text">© FEDERAL BUREAU OF INVESTIGATION · ДЕЛО №007</span>
+      <span class="footer-classified">TOP SECRET</span>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

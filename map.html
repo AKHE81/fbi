@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Карта Ферганы · ДЕЛО №007</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="classified-tape">
+    <span class="tape-inner">
+      ⬛ СЕКРЕТНО · КАРТА ФЕРГАНЫ · ДЕЛО №007 · CLASSIFIED ⬛ &nbsp;&nbsp;&nbsp;
+      ⬛ СЕКРЕТНО · КАРТА ФЕРГАНЫ · ДЕЛО №007 · CLASSIFIED ⬛
+    </span>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="header-logo">
+        <div class="logo-seal">FBI</div>
+        <div class="logo-text">
+          <span class="logo-fbi">F.B.I.</span>
+          <span class="logo-case">ДЕЛО №007</span>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html"    class="nav-link">ГЛАВНАЯ</a>
+        <a href="register.html" class="nav-link">РЕГИСТРАЦИЯ</a>
+        <a href="profile.html"  class="nav-link" id="nav-profile">МОЁ ДОСЬЕ</a>
+        <a href="map.html"      class="nav-link active">КАРТА</a>
+        <a href="#" class="nav-link nav-telegram" data-telegram>В ИГРУ →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="page-title">КАРТА ФЕРГАНЫ</h1>
+    <p class="page-sub">УЗБЕКИСТАН · МЕСТО РАССЛЕДОВАНИЯ · ДЕЛО №007</p>
+
+    <!-- Карта -->
+    <div class="map-container" style="margin-bottom:20px;">
+      <div class="map-header">
+        <span class="map-title">🗺 ФЕРГАНА — ИГРОВЫЕ ЗОНЫ</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="text-muted" style="font-size:10px; letter-spacing:1px;">40°22'N 71°46'E</span>
+          <button class="btn btn-outline" id="btn-geolocation" style="padding:5px 12px;font-size:10px;">
+            📍 МОЯ ПОЗИЦИЯ
+          </button>
+        </div>
+      </div>
+
+      <div class="map-svg-wrap">
+        <div class="map-grid"></div>
+        <svg id="fergana-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <!-- Фон -->
+          <rect width="100" height="100" fill="#0d0a06"/>
+
+          <!-- Условные кварталы (фоновые прямоугольники) -->
+          <rect x="30" y="25" width="45" height="55" rx="2"
+                fill="#140e08" stroke="#2a1a10" stroke-width="0.3"/>
+          <rect x="15" y="40" width="20" height="25" rx="1"
+                fill="#120d07" stroke="#2a1a10" stroke-width="0.3"/>
+          <rect x="72" y="28" width="16" height="22" rx="1"
+                fill="#120d07" stroke="#2a1a10" stroke-width="0.3"/>
+
+          <!-- Реки / водные объекты -->
+          <path d="M 0,72 Q 20,68 40,74 Q 60,80 80,75 Q 90,72 100,76"
+                fill="none" stroke="#1a2a3a" stroke-width="3" opacity="0.7"/>
+
+          <!-- Зоны и маркеры рендерятся через JS -->
+        </svg>
+      </div>
+
+      <div class="map-footer">
+        <div id="zone-info" class="zone-info"></div>
+        <div id="location-status" class="location-status"></div>
+      </div>
+    </div>
+
+    <!-- Легенда -->
+    <div class="map-legend mb-24">
+      <div class="legend-item">
+        <div class="legend-dot"></div>
+        <span>Игровая зона</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot user"></div>
+        <span>Ваша позиция</span>
+      </div>
+      <div class="legend-item">
+        <div style="width:20px;height:1px;background:var(--border);border-top:1px dashed var(--muted);"></div>
+        <span>Дороги</span>
+      </div>
+    </div>
+
+    <!-- Список зон -->
+    <div class="section-header">
+      <span class="section-label">ИГРОВЫЕ ЗОНЫ</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:10px; margin-bottom:24px;">
+      <div class="card card-sm">
+        <div style="color:var(--red3); font-size:18px; margin-bottom:6px;">⬤</div>
+        <div class="prof-title">Центр города</div>
+        <div class="prof-desc">Главная площадь. Административный район.</div>
+      </div>
+      <div class="card card-sm">
+        <div style="color:var(--red); font-size:18px; margin-bottom:6px;">⬤</div>
+        <div class="prof-title">Полицейский участок</div>
+        <div class="prof-desc">Последнее место работы шефа полиции.</div>
+      </div>
+      <div class="card card-sm">
+        <div style="color:var(--red); font-size:18px; margin-bottom:6px;">⬤</div>
+        <div class="prof-title">Базар Куйлюк</div>
+        <div class="prof-desc">Торговый район. Много свидетелей.</div>
+      </div>
+      <div class="card card-sm">
+        <div style="color:var(--red); font-size:18px; margin-bottom:6px;">⬤</div>
+        <div class="prof-title">ЖД Вокзал</div>
+        <div class="prof-desc">Возможная точка исчезновения.</div>
+      </div>
+      <div class="card card-sm">
+        <div style="color:var(--red); font-size:18px; margin-bottom:6px;">⬤</div>
+        <div class="prof-title">Городская больница</div>
+        <div class="prof-desc">Судмедэкспертиза. Медицинские записи.</div>
+      </div>
+      <div class="card card-sm">
+        <div style="color:var(--red); font-size:18px; margin-bottom:6px;">⬤</div>
+        <div class="prof-title">Парк Навои</div>
+        <div class="prof-desc">Место последней встречи свидетеля.</div>
+      </div>
+      <div class="card card-sm">
+        <div style="color:var(--red); font-size:18px; margin-bottom:6px;">⬤</div>
+        <div class="prof-title">Аэропорт</div>
+        <div class="prof-desc">Выезд из города. Контроль перемещений.</div>
+      </div>
+    </div>
+
+    <div class="card text-center">
+      <p class="text-muted" style="font-size:11px;line-height:2;letter-spacing:1px">
+        Карта является схематичной. Точные координаты объектов предоставляются в ходе расследования через Telegram.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-text">© FEDERAL BUREAU OF INVESTIGATION · ДЕЛО №007</span>
+      <span class="footer-classified">TOP SECRET</span>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>
